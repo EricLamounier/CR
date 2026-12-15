@@ -1,54 +1,35 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light dark;
+}
+
 html,
 body,
 #root {
-  width: 100vw;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-    "Helvetica Neue", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-input {
-  font-size: 16px;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-}
-
-p {
+/* Keep number inputs clean across browsers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
   margin: 0;
 }
-
-.shakeMe {
-  display: inline-block;
-  font-weight: bold;
-  animation: shake 1.5s infinite ease-in-out;
-  transform-origin: center;
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
-@keyframes shake {
-  0%   { transform: rotate(0deg) scale(1); }
-  5%   { transform: rotate(-12deg) scale(1.1); }
-  10%  { transform: rotate(12deg) scale(1.08); }
-  15%  { transform: rotate(-12deg) scale(1.1); }
-  20%  { transform: rotate(12deg) scale(1.09); }
-  25%  { transform: rotate(-8deg) scale(1.05); }
-  30%  { transform: rotate(8deg) scale(1.04); }
-  35%  { transform: rotate(0deg) scale(1); }
-
-  /* pausa de 35% a 100% (equivale a ~1s parada) */
-  100% { transform: rotate(0deg) scale(1); }
+::selection {
+  background: #ddd6fe;
+  color: #1e1b4b;
 }
-

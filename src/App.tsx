@@ -1,160 +1,109 @@
-import "./App.css";
-import { useState, useEffect, useRef } from "react";
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
-import "dayjs/locale/pt-br";
-import InfoDialog from "./components/dialog";
+import { useState } from "react";
+import { EraserIcon, InfoCircledIcon, PlusIcon } from "@radix-ui/react-icons";
+import { useCalculator } from "./hooks/useCalculator";
+import { DisciplineTable } from "./components/calculator/DisciplineTable";
+import { SummaryCards } from "./components/calculator/SummaryCards";
+import { RulesDialog } from "./components/calculator/RulesDialog";
+import { ConfirmClearDialog } from "./components/calculator/ConfirmClearDialog";
+import { AddDisciplineDialog } from "./components/calculator/AddDisciplineDialog";
+import logoUFVBlack from "./assets/ufvcrpblack.png";
+import logoUFVWhite from "./assets/ufvcrpwhite.png";
 
-import logoUFVWhite from './assets/ufvcrpwhite.png'
-import Row from "./components/row";
-import { EraserIcon, GitHubLogoIcon, InfoCircledIcon, QuestionMarkCircledIcon } from "@radix-ui/react-icons";
-import { RowType } from "./components/utils";
-import Alert from "./components/alert";
-import InfoDialog20 from "./components/dialog2.0";
-
-dayjs.extend(customParseFormat);
-dayjs.locale("pt-br");
-
-
-function App() {
-  const [rows, setRows] = useState<RowType[]>([]);
-  const [totalCR, setTotalCR] = useState('0');
-  const [situacao, setSituacao] = useState<0 | 1 | 2>(0);
-  const [aprovacoes, setAprovacoes] = useState(0);
-  const [reprovacoes, setReprovacoes] = useState(0);
-  const [alertChoice, setAlertChoice] = useState<number>(-1)
-  const [openAlertModal, setOpenAlertModal] = useState(false)
-
-  const [openInfoModal, setOpenInfoModal] = useState(false)
-
-  useEffect(()=>{
-    if(alertChoice === 1){
-      clearAll()
-    }
-    setAlertChoice(-1)
-    setOpenAlertModal(false)
-  }, [alertChoice])
-
-  useEffect(() => {
-    let creditos = 0;
-    let nf = 0;
-    let aprovacoes = 0;
-    let reprovacoes = 0;
-
-    for (const row of rows) {
-      creditos += row.creditos;
-      nf += row.nf * row.creditos;
-      row.nf < 60 ? reprovacoes++ : aprovacoes++;
-    }
-
-    const CR = (nf / (creditos <= 0 ? 1 : creditos));
-    console.log(CR)
-
-    if (Number(CR) >= 60) { // Azul
-      setSituacao(0);
-    } else {
-      if (reprovacoes >= aprovacoes) { // Vermelho
-        setSituacao(2);
-      } else { // Amarelo
-        setSituacao(1);
-      }
-    }
-
-    setAprovacoes(aprovacoes);
-    setReprovacoes(reprovacoes);
-    setTotalCR(String(CR).slice(0, 4));
-  }, [rows]);
-
-  useEffect(() => {
-    const items = Array.from({ length: localStorage.length }, (_, i) => {
-      const key = localStorage.key(i);
-      return key?.startsWith("CR")
-        ? JSON.parse(localStorage.getItem(key) || "{}")
-        : null;
-    }).filter(Boolean);
-
-    setRows(items);
-  }, []);
-
-  const clearAll = () => {
-    localStorage.clear()
-    setRows([])
-  }
-
-  const handleRows = (row: RowType, action: "insert" | "update" | "delete") => {
-    let updatedRows;
-
-    if (action === "insert") {
-      updatedRows = [...rows, row];
-      localStorage.setItem(`CR-${row.key}`, JSON.stringify(row));
-    } else if (action === "update") {
-      updatedRows = rows.map((r) => (r.key === row.key ? row : r));
-      localStorage.removeItem(`CR-${row.key}`);
-      localStorage.setItem(`CR-${row.key}`, JSON.stringify(row));
-    } else if (action === "delete") {
-      localStorage.removeItem(`CR-${row.key}`);
-      updatedRows = rows.filter((r) => r.key !== row.key);
-    } else {
-      return;
-    }
-    setRows(updatedRows);
-  };
+export default function App() {
+  const { rows, summary, addRow, updateRow, removeRow, clearAll } = useCalculator();
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
 
   return (
-    <div className="flex justify-center gap-4 text-zinc-800 w-full h-full p-2 dark:text-white">
-      <div className="my-main flex flex-col gap-4 h-full max-w-120 shadow-lg md:p-2 md:border border-gray-300 rounded">
-        <HeaderTable />
-        <div className="flex flex-col gap-1 my-filter">
-          <div className="flex justify-between items-end">
-            <div className={`flex items-center justify-center gap-2 h-8 relative px-4 text-center ${situacao == 0 ? "bg-blue-300" : situacao == 1 ? "bg-yellow-200" : "bg-red-300"} text-zinc-800 text-center rounded`}>
-              <p>
-                {totalCR + ' - '}
-                {situacao == 0
-                  ? "Coeficiente Bom"
-                  : situacao == 1
-                    ? "Coeficiente Mediano"
-                    : "Coeficiente Insuficiente"}
-              </p>
-              {/*<InfoDialog aprovacoes={aprovacoes} reprovacoes={reprovacoes} cr={totalCR}/>*/}
-              <InfoDialog20 aprovacoes={aprovacoes} reprovacoes={reprovacoes} cr={totalCR} open={openInfoModal} setIsOpen={setOpenInfoModal}/>
-              <button className="" onClick={()=>setOpenInfoModal(true)}><QuestionMarkCircledIcon className="shakeMe h-6 w-6 p-1/2" /></button>
+    <div className="min-h-full">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950" />
+        <div className="absolute -top-24 left-1/2 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-violet-200/35 blur-3xl dark:bg-violet-900/20" />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
+        <header className="flex items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <img
+              src={logoUFVBlack}
+              alt="Logo UFV"
+              className="h-10 w-auto shrink-0 dark:hidden sm:h-11"
+            />
+            <img
+              src={logoUFVWhite}
+              alt="Logo UFV"
+              className="hidden h-10 w-auto shrink-0 dark:block sm:h-11"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-violet-700 dark:text-violet-400">UFV</p>
+              <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+                Simulador de CR
+              </h1>
             </div>
-            <button onClick={()=>setOpenAlertModal(true)} className="h-ful bg-purple-600 size-8 p-1 rounded-sm placeholder:text-sm active:bg-gray-900">
-              <EraserIcon className="w-full h-full text-white"/>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setRulesOpen(true)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 ring-1 ring-inset ring-slate-200 transition hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-slate-400 dark:ring-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+              aria-label="Como funciona"
+              title="Como funciona"
+            >
+              <InfoCircledIcon className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => setClearOpen(true)}
+              disabled={rows.length === 0}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-rose-600 ring-1 ring-inset ring-rose-200 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:cursor-not-allowed disabled:opacity-40 dark:text-rose-400 dark:ring-rose-900/60 dark:hover:bg-rose-950/30"
+              aria-label="Limpar tudo"
+              title="Limpar tudo"
+            >
+              <EraserIcon className="h-4 w-4" />
             </button>
           </div>
-          <div className="h-[1px] w-full bg-zinc-500" />
+        </header>
+
+        <SummaryCards summary={summary} />
+
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {rows.length === 0
+              ? "Nenhuma disciplina lançada"
+              : `${rows.length} ${rows.length === 1 ? "disciplina" : "disciplinas"}`}
+          </p>
+          <button
+            onClick={() => setAddOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 active:translate-y-px dark:focus-visible:ring-offset-slate-950"
+          >
+            <PlusIcon className="h-4 w-4" aria-hidden="true" />
+            Nova disciplina
+          </button>
         </div>
-        <div className="my-table">
-          <div className="flex flex-col gap-4 my-table-body">
-            <Row handleRows={handleRows} type={0} />
-            <div className="h-[1px] w-full bg-zinc-500" />
-            {rows.map((row) => (
-              <Row key={row.key} handleRows={handleRows} row={row} type={2} />
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-4">
-          <div className="flex justify-between items-center">
-            <p>CR</p>
-            <div className="h-[1px] grow bg-zinc-500 mx-4" />
-            <p className="text-lg">{totalCR}</p>
-          </div>
-        </div>
+
+        <DisciplineTable rows={rows} onUpdate={updateRow} onRemove={removeRow} onAdd={() => setAddOpen(true)} />
+
+        <footer className="pt-2 text-center text-xs text-slate-500 dark:text-slate-500">
+          Cálculo sem arredondamento (1 casa decimal).{" "}
+          <a
+            className="font-medium text-slate-600 underline underline-offset-2 hover:text-violet-700 dark:text-slate-400 dark:hover:text-violet-400"
+            href="https://www.pre.ufv.br/regime-didatico/?chapters=avaliacoes-do-rendimento#coeficiente-de-rendimento"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Regime Didático UFV
+          </a>
+        </footer>
       </div>
-      {/*<a className="w-full mt-5 flex items-center justify-center gap-2 text-sm" href="https://github.com/EricLamounier/CR" target="_blank">
-        <GitHubLogoIcon />
-        <p>&lt;/&gt;</p>
-      </a>*/}
-      <Alert open={openAlertModal} setAlertChoice={setAlertChoice} setIsOpen={setOpenAlertModal} />
+
+      <AddDisciplineDialog open={addOpen} onClose={() => setAddOpen(false)} onAdd={addRow} />
+      <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} summary={summary} />
+      <ConfirmClearDialog
+        open={clearOpen}
+        onClose={() => setClearOpen(false)}
+        onConfirm={clearAll}
+        count={rows.length}
+      />
     </div>
   );
 }
-
-const HeaderTable = () => (
-  <div className="flex justify-between items-center gap-2 h-20 drop-shadow-sm bg-purple-600 rounded p-3 text-center text-white text-lg my-table-header">
-    <p className="text-start text-md">Simule aqui seu coeficiente de rendimento ☺️</p>
-    <img className="h-full" src={logoUFVWhite} alt="Logo UFV" />
-  </div>
-);
-export default App;
