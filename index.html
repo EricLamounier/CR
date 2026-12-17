@@ -4,19 +4,35 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <script defer src="https://christmas-scripts.arnaullopart.com/christmas-garlands.min.js?startDate=12-01&endDate=01-15&positions=top&type=garlands&fullsize=true"></script>
     <script>
-      window.SnowflakeConfig = {
-          size: 1.0,
-          speed: 0.65,
-          opacity: 0.35,
-          density: 0.4,
-          quality: 1.0,
-          index: 999
-      };
-      </script>
+    (function () {
+        const now = new Date();
+        const year = now.getFullYear();
 
-      <script src="https://cdn.jsdelivr.net/gh/nextapps-de/snowflake@master/snowflake.min.js"></script>
+        const start = new Date(year, 11, 1);
+        const end = new Date(year + 1, 0, 15, 23, 59, 59);
+
+        // Também considera janeiro, antes do próximo dezembro
+        const active =
+            (now >= start && now <= end) ||
+            (now.getMonth() === 0 && now.getDate() <= 15);
+
+        if (!active) return;
+
+        window.SnowflakeConfig = {
+            size: 1,
+            speed: 0.65,
+            opacity: 0.35,
+            density: 0.4,
+            quality: 1,
+            index: 999
+        };
+    })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/gh/nextapps-de/snowflake@master/snowflake.min.js"></script>
+
     <meta name="description" content="Simule o Coeficiente de Rendimento (CR) da UFV. Calcule sua média ponderada por créditos e veja sua situação acadêmica." />
     <meta name="theme-color" content="#7c3aed" />
     <title>Simulador de CR | UFV</title>
