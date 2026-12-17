@@ -30,6 +30,27 @@ input[type="number"] {
 }
 
 ::selection {
-  background: #ddd6fe;
-  color: #1e1b4b;
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+.dark ::selection {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Professional: subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 0;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
 }

@@ -71,13 +71,13 @@ export function AddDisciplineDialog({ open, onClose, onAdd }: Props) {
     <Dialog open={open} onClose={onClose} className="relative z-50">
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] transition-opacity data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150"
+        className="fixed inset-0 bg-slate-950/60 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150"
       />
       <div className="fixed inset-0 z-50 w-screen overflow-y-auto p-4">
         <div className="flex min-h-full items-end justify-center sm:items-center">
           <DialogPanel
             transition
-            className="w-full max-w-lg transform overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 dark:border-slate-800 dark:bg-slate-900 sm:data-[closed]:translate-y-0 sm:data-[closed]:scale-95"
+            className="w-full max-w-lg transform overflow-hidden rounded-md border border-slate-200 bg-white shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
               <div>
@@ -90,7 +90,7 @@ export function AddDisciplineDialog({ open, onClose, onAdd }: Props) {
               </div>
               <button
                 onClick={onClose}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                 aria-label="Fechar"
               >
                 <Cross2Icon className="h-5 w-5" />
@@ -150,20 +150,20 @@ export function AddDisciplineDialog({ open, onClose, onAdd }: Props) {
               </div>
 
               <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-                Dica: pressione <kbd className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 font-sans text-[11px] dark:border-slate-700 dark:bg-slate-800">Enter</kbd> para adicionar e continuar lançando.
+                Dica: pressione <kbd className="rounded-sm border border-slate-300 bg-slate-100 px-1 py-0.5 font-sans text-[11px] dark:border-slate-700 dark:bg-slate-800">Enter</kbd> para adicionar e continuar lançando.
               </p>
 
               <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => submit(true)}
-                  className="inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-800"
+                  className="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Adicionar e fechar
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white shadow-sm hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus-visible:ring-offset-slate-900"
                 >
                   <PlusIcon className="h-4 w-4" aria-hidden="true" />
                   Adicionar
@@ -205,11 +205,11 @@ function Field({
 
 function inputClass(hasError: boolean) {
   return [
-    "block h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition",
+    "block h-10 w-full rounded-md border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm",
     "focus:outline-none focus:ring-2 focus:ring-offset-0",
-    "dark:bg-slate-950/50 dark:text-slate-100 dark:placeholder:text-slate-500",
+    "dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500",
     hasError
-      ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200 dark:border-rose-800 dark:focus:ring-rose-900/50"
-      : "border-slate-200 hover:border-slate-300 focus:border-violet-400 focus:ring-violet-200 dark:border-slate-700 dark:hover:border-slate-600 dark:focus:ring-violet-900/40",
+      ? "border-rose-300 focus:border-rose-500 focus:ring-rose-200 dark:border-rose-800 dark:focus:ring-rose-900/40"
+      : "border-slate-300 hover:border-slate-400 focus:border-slate-500 focus:ring-slate-200 dark:border-slate-700 dark:hover:border-slate-600 dark:focus:ring-slate-800",
   ].join(" ");
 }
