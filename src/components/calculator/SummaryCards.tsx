@@ -24,7 +24,7 @@ export function SummaryCards({ summary }: { summary: CalculatorSummary }) {
 
   return (
     <section
-      className={`sticky top-3 z-30 overflow-hidden rounded-md bg-white p-5 shadow-sm dark:bg-slate-900 ${s.border}`}
+      className={`sticky top-3 z-30 overflow-hidden rounded-md bg-white p-5 shadow-[0_8px_22px_-6px_rgba(0,0,0,4)] dark:bg-slate-900 ${s.border}`}
       aria-label="Resultado do coeficiente de rendimento"
     >
       <div className="relative flex items-center justify-between gap-4">
